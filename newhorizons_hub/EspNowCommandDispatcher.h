@@ -1,7 +1,7 @@
 #pragma once
 
 // Hub-side half of the reverse command channel (Step 4). Ports
-// New-Horizons-Gateway/newhorizons_gateway/udp_control.py's resend model to
+// New-Horizons-Studio/newhorizons_gateway/udp_control.py's resend model to
 // ESP-NOW: the backend's {"type":"command",...} arrives via
 // HubUplinkClient::onCommand(), gets fragmented as a kEspNowFragTypeControl
 // frame and unicast to the target device, resent every kResendIntervalMs
@@ -9,7 +9,7 @@
 // EspNowHubManager::onControlFrameReady()) or the retry budget is
 // exhausted. The result is reported upstream via
 // HubUplinkClient::sendDeviceMessage("result", ...), matching the shape
-// New-Horizons-Gateway/newhorizons_gateway/main.py's handle_udp_control()
+// New-Horizons-Studio/newhorizons_gateway/main.py's handle_udp_control()
 // builds for its own UDP path so the backend sees an identical result
 // shape regardless of which transport a device is using.
 //

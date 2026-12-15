@@ -1,7 +1,7 @@
 #pragma once
 
 // WiFi STA + TLS WebSocket client to the Desktop Backend, mirroring
-// New-Horizons-Gateway/newhorizons_gateway/upstream_wss.py's wire protocol
+// New-Horizons-Studio/newhorizons_gateway/upstream_wss.py's wire protocol
 // exactly (hello / gateway_hello_ack handshake, gateway_status heartbeat,
 // sensor data as a "NHPKT1:" + base64 text frame) so the backend
 // (New-Horizons-Desktop/backend/newhorizons_backend/gateway_ws.py) needs
@@ -18,7 +18,7 @@
 
 namespace nhos {
 
-// Mirrors New-Horizons-Gateway/newhorizons_gateway/config_store.py's
+// Mirrors New-Horizons-Studio/newhorizons_gateway/config_store.py's
 // target_mode enum and URL resolution exactly, so Hub config UX (Phase 5)
 // can reuse the same mental model as the existing Gateway.
 enum class UplinkTargetMode : uint8_t {
@@ -84,7 +84,7 @@ class HubUplinkClient {
   // routing table (which publish_command() needs to find this device at
   // all) from a gateway_status message's state.devices list, exactly like
   // a real Gateway's own periodic status does (see
-  // New-Horizons-Gateway/newhorizons_gateway/main.py's send_gateway_status
+  // New-Horizons-Studio/newhorizons_gateway/main.py's send_gateway_status
   // call and state.py's snapshot()). Found missing on real hardware: Step
   // 1-3 validation only exercised sensor-data forwarding, which never
   // exercises this registration path, so a command sent from the Desktop
@@ -107,7 +107,7 @@ class HubUplinkClient {
   // Invoked (from service(), main-loop context) whenever the backend sends
   // a {"type":"command","device_uid":...,"payload":{...}} message -- see
   // gateway_ws.py's on_command handling and
-  // New-Horizons-Gateway/newhorizons_gateway/main.py's on_command() for the
+  // New-Horizons-Studio/newhorizons_gateway/main.py's on_command() for the
   // wire shape this mirrors.
   void onCommand(HubCommandCallback callback, void* userData);
 

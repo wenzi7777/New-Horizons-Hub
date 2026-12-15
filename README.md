@@ -74,7 +74,7 @@ purpose; they are the Hub's own now, not copies to keep in sync:
   NTP-style). Its state rides `gateway_status` as `clock`, and the
   `clock_sync` gateway command re-syncs it on demand.
 - `HubUplinkClient.h/.cpp` — WiFi STA + `WebSocketsClient` (TLS), ports
-  `New-Horizons-Gateway/newhorizons_gateway/upstream_wss.py`'s protocol
+  `New-Horizons-Studio/newhorizons_gateway/upstream_wss.py`'s protocol
   behavior to embedded C++, including inbound `{"type":"command",...}`
   parsing (device-targeted) and `{"type":"gateway_command",...}` parsing
   (Hub-itself-targeted, `set_config`/`factory_reset`/`clock_sync`/`check_update`/`apply_update` only — see "Hub
@@ -95,7 +95,7 @@ purpose; they are the Hub's own now, not copies to keep in sync:
 - `EspNowCommandDispatcher.h/.cpp` — Hub-side half of the reverse command
   channel: fragments/resends a backend command to a device over ESP-NOW
   until a response arrives or the retry budget is exhausted, ports
-  `New-Horizons-Gateway/newhorizons_gateway/udp_control.py`'s resend model.
+  `New-Horizons-Studio/newhorizons_gateway/udp_control.py`'s resend model.
   Only one command may be in flight per device (see the header comment for
   why).
 - `HubConfig.h/.cpp` — NVS-backed `gateway_id`/`target_mode`/`manual_url`/

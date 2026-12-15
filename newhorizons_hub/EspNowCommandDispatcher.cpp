@@ -9,7 +9,7 @@
 namespace nhos {
 
 namespace {
-// Mirrors New-Horizons-Gateway/newhorizons_gateway/udp_control.py's
+// Mirrors New-Horizons-Studio/newhorizons_gateway/udp_control.py's
 // UDPCommandDispatcher.RESEND_INTERVAL_SEC / MAX_UNACKED_ATTEMPTS exactly
 // (0.5s * 30 attempts = 15s max time-to-timeout).
 constexpr uint32_t kResendIntervalMs = 500;
@@ -141,7 +141,7 @@ void EspNowCommandDispatcher::sendCommand(const String& deviceUid, const String&
   const bool known = parseDeviceUid(deviceUid, uidBytes) &&
                       hubManager_->macForDeviceUid(uidBytes, mac);
   if (!known) {
-    // Mirrors New-Horizons-Gateway/newhorizons_gateway/main.py's
+    // Mirrors New-Horizons-Studio/newhorizons_gateway/main.py's
     // on_command() "device_not_connected_to_gateway" branch.
     rejectImmediately(deviceUid, requestId, command, "device_not_connected_to_hub");
     return;
@@ -339,7 +339,7 @@ void EspNowCommandDispatcher::completePending(uint8_t idx, const String& respons
   // response is ControlServer::ok()/error()'s shape:
   // {"ok":bool,"cmd":...,"message":...,"data":{...},"error":...}. Augment
   // it with device_uid/request_id/command/status the same way
-  // New-Horizons-Gateway/newhorizons_gateway/main.py's handle_udp_control()
+  // New-Horizons-Studio/newhorizons_gateway/main.py's handle_udp_control()
   // does for its UDP "result" path, so the backend sees an identical
   // result shape regardless of transport.
   bool ok = false;

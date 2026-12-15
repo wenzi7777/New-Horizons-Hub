@@ -49,7 +49,7 @@ class HubConfig {
   bool apply(Storage& storage, const String& gatewayId, const String& targetModeStr,
              const String& manualUrl, const String& authToken);
 
-  // Mirrors New-Horizons-Gateway/newhorizons_gateway/config_store.py's
+  // Mirrors New-Horizons-Studio/newhorizons_gateway/config_store.py's
   // GATEWAY_ID_PATTERN exactly (^[A-Za-z0-9._-]{1,64}$) so a Hub's
   // gateway_id is always acceptable to the same backend a Gateway talks
   // to.

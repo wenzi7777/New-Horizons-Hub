@@ -28,7 +28,7 @@ bool extractInt64Field(const String& json, const char* key, int64_t& out) {
   return true;
 }
 
-// Mirrors New-Horizons-Gateway/newhorizons_gateway/config_store.py exactly.
+// Mirrors New-Horizons-Studio/newhorizons_gateway/config_store.py exactly.
 constexpr char kProductionHost[] = "isensing-s1.u-aizu.ac.jp";
 constexpr uint16_t kProductionPort = 443;
 constexpr char kProductionPath[] = "/newhorizons/gateway/ws";
