@@ -156,6 +156,13 @@ class EspNowHubManager {
   // handshake). Returns false if this device_uid hasn't been seen yet.
   bool macForDeviceUid(const uint8_t uid[6], uint8_t outMac[6]) const;
 
+  // The device is carrying out a command it has acknowledged and may send
+  // nothing until it is done (rfb_measure: about 50 s). Counts as heard from,
+  // so its slot and peer entry are not reaped (kEspNowHubSlotStaleMs) before
+  // the reply, and it keeps being polled. The caller's response deadline
+  // bounds it.
+  void noteBusy(const uint8_t mac[6]);
+
   // Step 5b (DirectWebUI): read-only enumeration of the roster, including
   // unused slots (caller checks `used`) so indices stay stable across
   // calls within one loop() iteration.

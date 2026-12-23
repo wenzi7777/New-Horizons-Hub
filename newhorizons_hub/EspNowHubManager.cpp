@@ -386,6 +386,16 @@ void EspNowHubManager::service() {
   }
 }
 
+void EspNowHubManager::noteBusy(const uint8_t mac[6]) {
+  for (uint8_t i = 0; i < kEspNowHubMaxDevices; ++i) {
+    DeviceSlot& slot = slots_[i];
+    if (slot.used && memcmp(slot.mac, mac, 6) == 0) {
+      slot.lastSeenMs = millis();
+      return;
+    }
+  }
+}
+
 bool EspNowHubManager::macForDeviceUid(const uint8_t uid[6], uint8_t outMac[6]) const {
   for (uint8_t i = 0; i < kEspNowHubMaxDevices; ++i) {
     const DeviceSlot& slot = slots_[i];

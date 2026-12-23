@@ -1,0 +1,12 @@
+{
+  "changelog_url": "https://raw.githubusercontent.com/wenzi7777/New-Horizons-Hub/main/releases/notes/v0.12.3.md",
+  "firmware": {
+    "sha256": "f81b1cf4c8163bd74ef079b212ed8fc76cf51390c18cf245dbf2d8cac933920a",
+    "size": 1282032,
+    "url": "https://raw.githubusercontent.com/wenzi7777/New-Horizons-Hub/main/releases/artifacts/newhorizons-hub-gcu-v23d-lts-v0.12.3.bin"
+  },
+  "latest": "v0.12.3",
+  "model": "VD-CTL/R v2.3.D GCU LTS (Hub)",
+  "product": "NHOS Arduino",
+  "protocol": "NHO/Arduino/1"
+}

@@ -368,7 +368,7 @@ void serviceRequestedUpdate() {
   pendingApplyUpdate = false;
   leds.setSignal(nhos::LedSignal::OtaActive);
   leds.service(millis());
-  if (ota.applyUpdate(hubManifestUrl())) {
+  if (ota.autoApplyIfNewer(hubManifestUrl())) {
     leds.showEvent(nhos::LedSignal::OtaSuccess);
     leds.service(millis());
     delay(100);

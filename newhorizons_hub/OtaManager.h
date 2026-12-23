@@ -20,8 +20,9 @@ class OtaManager {
  public:
   void begin(Storage& storage);
   UpdateInfo checkUpdate(const String& manifestUrl = "");
-  bool applyUpdate(const String& manifestUrl = "");
   bool autoApplyIfNewer(const String& manifestUrl = "");
+  // An update that could not be tried at all: `status` says why.
+  void noteApplyFailed(const char* error);
   String lastStatusJson() const;
   String lastPhase() const;
   String lastError() const;

@@ -26,6 +26,9 @@ constexpr uint8_t kMaxAttempts = 30;
 // command in flight per device by design -- see this header's own
 // comment).
 constexpr uint32_t kPostAckResponseTimeoutMs = 10000;
+// rfb_measure carries no duration_ms and blocks for 45-55 s since firmware
+// v2.12.0-beta.9 (about 60 passes). The Backend waits 90 s for it.
+constexpr uint32_t kRfbMeasureTimeoutMs = 85000;
 
 // The device's page envelope; see its EspNowResultPager.h.
 constexpr char kPagePrefix[] = "{\"type\":\"result_chunk\"";
@@ -176,6 +179,9 @@ void EspNowCommandDispatcher::sendCommand(const String& deviceUid, const String&
   jsonExtractInt(payloadJson, "duration_ms", durationMs);
   entry.responseTimeoutMs = kPostAckResponseTimeoutMs +
                             (durationMs > 0 ? static_cast<uint32_t>(durationMs) : 0);
+  if (command == "rfb_measure") {
+    entry.responseTimeoutMs = kRfbMeasureTimeoutMs;
+  }
   Serial.printf("[cmd_dispatch] send device_uid=%s mac=%02X:%02X:%02X:%02X:%02X:%02X cmd=%s "
                 "payload_len=%u\n",
                 deviceUid.c_str(), mac[0], mac[1], mac[2], mac[3], mac[4], mac[5], command.c_str(),
@@ -213,6 +219,8 @@ void EspNowCommandDispatcher::service() {
       // wait out a separate, longer deadline for the response itself.
       if (now - entry.ackedMs >= entry.responseTimeoutMs) {
         failPending(i, "command_delivery_timeout");
+      } else if (hubManager_ != nullptr) {
+        hubManager_->noteBusy(entry.mac);
       }
       continue;
     }

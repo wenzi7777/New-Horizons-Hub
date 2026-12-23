@@ -66,14 +66,6 @@ UpdateInfo OtaManager::checkUpdate(const String& manifestUrl) {
   return info;
 }
 
-bool OtaManager::applyUpdate(const String& manifestUrl) {
-  UpdateInfo info = checkUpdate(manifestUrl);
-  if (!info.error.isEmpty() || !info.available) {
-    return false;
-  }
-  return downloadAndApply(info);
-}
-
 bool OtaManager::autoApplyIfNewer(const String& manifestUrl) {
   Serial.println(F("auto_ota_check_start"));
   UpdateInfo info = checkUpdate(manifestUrl);
@@ -94,6 +86,13 @@ bool OtaManager::autoApplyIfNewer(const String& manifestUrl) {
     Serial.println(lastError_);
   }
   return applied;
+}
+
+void OtaManager::noteApplyFailed(const char* error) {
+  lastOperation_ = "apply_update";
+  lastPhase_ = "error";
+  lastResult_ = "error";
+  lastError_ = error;
 }
 
 String OtaManager::lastStatusJson() const {
